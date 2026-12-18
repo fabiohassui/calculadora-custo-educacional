@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custo Educacional por Filho</title>
+<meta name="claude:search" content="Calculadora simples do custo educacional de cada filho: informe a etapa escolar atual, a mensalidade e quanto a mensalidade sobe a cada troca de etapa. A página mostra o total por filho e por etapa, um gráfico de barras empilhadas por ano e a responsabilidade mensal equivalente. Visual azul-marinho com detalhes dourados.">
+<style>
+:root{--navy:#0b1f3a;--navy2:#122b4f;--line:#2b4a7a;--gold:#d4af37;--gold2:#f0d77a;--text:#eaf0f8;--mut:#9fb2cc;--bad:#ff8a8a;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--text);font-family:var(--sans);line-height:1.45}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+h1{font-size:clamp(1.5rem,4.5vw,2.2rem);color:var(--gold2)}
+h2{font-size:1.3rem;color:var(--gold2);margin-bottom:10px}
+.sub{color:var(--mut);margin:6px 0 0}
+.card{background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.hero{border-color:var(--gold)}
+.hero .v{font-family:var(--serif);font-size:clamp(1.8rem,7vw,2.8rem);color:var(--gold2)}
+.hero .l{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.gold{background:linear-gradient(135deg,#e6c351,#b8912a);color:#1a1405;border-radius:16px;padding:18px;margin-top:16px}
+.gold h2{color:#1a1405;margin-bottom:2px}
+.gold .big{font-family:var(--serif);font-size:clamp(1.8rem,7vw,2.6rem);font-weight:700}
+.gold p{margin:6px 0 0;font-size:.9rem}
+label{display:block;font-size:.8rem;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;background:var(--navy);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:16px;min-height:42px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold)}
+.err{border-color:var(--bad)!important}
+.msg{color:var(--bad);font-size:.75rem;margin-top:3px}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+#mae{opacity:.75}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.split div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.split small{display:block;color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.split b{font-family:var(--serif);font-size:1.25rem;color:var(--gold2)}
+.gold .split div{background:rgba(255,255,255,.25);border-color:rgba(0,0,0,.2)}
+.gold .split small{color:#3b2e08}.gold .split b{color:#1a1405}
+.hint{font-size:.75rem;color:var(--gold2);margin-top:3px}.kid{display:grid;grid-template-columns:1.1fr .8fr 1.5fr 1fr;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{font:inherit;font-weight:600;border-radius:12px;padding:12px 18px;cursor:pointer;border:1px solid var(--gold);min-height:44px}
+.b1{background:var(--gold);color:#1a1405}.b2{background:transparent;color:var(--gold2)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+tfoot td{font-weight:700;color:var(--gold2);border-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 10px;font-size:.85rem}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+svg text{fill:var(--mut);font-size:11px;font-family:var(--sans)}
+.note{font-size:.8rem;color:var(--mut);margin-top:10px}
+footer{margin-top:24px;text-align:center;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--gold);color:#1a1405;padding:10px 16px;border-radius:10px;display:none;max-width:90%}
+@media(max-width:900px){.kid{grid-template-columns:1fr 1fr}}@media(max-width:640px){.top,.kid{grid-template-columns:1fr}table{font-size:.8rem}}
+@media print{:root{--navy:#fff;--navy2:#fff;--line:#bbb;--text:#111;--mut:#555;--gold2:#7a5c00}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none!important}.gold{background:#f0d77a;color:#111}svg text{fill:#333}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Custo Educacional por Filho</h1>
+  <p class="sub">Quanto cada filho vai custar até o fim da graduação, a partir da etapa escolar atual.</p>
+
+  <section class="card no-print">
+    <div class="top">
+      <div><label for="n">Quantidade de filhos (1 a 5)</label><input id="n" type="number" min="1" max="5" inputmode="numeric"><div class="msg" id="m_n"></div></div>
+      <div><label for="step">Aumento da mensalidade a cada troca de etapa (R$)</label><input id="step" type="text" inputmode="decimal"><div class="msg" id="m_step"></div></div>
+      <div><label for="pai">Participação do pai (%)</label><input id="pai" type="text" inputmode="decimal"><div class="msg" id="m_pai"></div></div>
+      <div><label for="mae">Participação da mãe (%) — automático</label><input id="mae" type="text" readonly tabindex="-1"></div>
+    </div>
+    <div id="kids"></div>
+    <div class="actions"><button class="b1" id="recalc" type="button">Recalcular</button><button class="b2" id="pdf" type="button">Exportar resumo em PDF</button></div>
+  </section>
+
+  <section id="results"></section>
+  <footer>Valores estimados com base nas premissas informadas. Não constituem proposta comercial nem garantia de reajuste.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+//CALC-START
+const ETAPAS=[{k:'Educação Infantil',y:4},{k:'Ensino Fundamental',y:9},{k:'Ensino Médio',y:3},{k:'Graduação',y:5}];
+const TOTAL_ANOS=21;
+const START=[0,4,13,16];
+function anoLabel(i){const e=START.findIndex((s,j)=>i>=s&&i<s+ETAPAS[j].y);return (i-START[e]+1)+'º ano · '+ETAPAS[e].k;}
+// Premissa de idade: infantil 2-5, fundamental 6-14, médio 15-17, graduação 18-22
+function idxFromAge(age){return age-2;}
+function defState(){return {n:2,step:500,pai:60,kids:[{name:'',age:4,ano:-1,fee:1000},{name:'',age:9,ano:8,fee:2000}]};}
+function calc(S){
+  const out={kids:[],total:0,H:0};
+  S.kids.slice(0,S.n).forEach((k,i)=>{
+    const kid={name:(k.name||'').trim()||'Filho '+(i+1),stages:[],byYear:[],total:0,auto:k.ano<0,idx:0,done:false};
+    let idx=k.ano>=0?k.ano:idxFromAge(k.age);
+    kid.idx=idx;
+    if(idx>=TOTAL_ANOS){kid.done=true;out.kids.push(kid);return;}
+    if(idx<0){for(let d=0;d<-idx;d++)kid.byYear.push(0);idx=0;}
+    const cur=START.findIndex((s,j)=>idx>=s&&idx<s+ETAPAS[j].y);
+    for(let e=cur;e<ETAPAS.length;e++){
+      const fee=k.fee+(e-cur)*S.step,yrs=e===cur?START[e]+ETAPAS[e].y-idx:ETAPAS[e].y,tot=fee*12*yrs;
+      kid.stages.push({k:ETAPAS[e].k,yrs,fee,tot});kid.total+=tot;
+      for(let y=0;y<yrs;y++)kid.byYear.push(fee*12);
+    }
+    out.kids.push(kid);out.total+=kid.total;out.H=Math.max(out.H,kid.byYear.length);
+  });
+  out.monthly=out.H?out.total/(out.H*12):0;
+  return out;
+}
+//CALC-END
+const brl=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brl0=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const short=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':v>=1e3?'R$ '+Math.round(v/1e3)+' mil':'R$ '+Math.round(v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseNum(s){s=String(s).replace(/[R$\s]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const v=Number(s);return isFinite(v)?v:NaN;}
+const $=id=>document.getElementById(id);
+const COLORS=['#d4af37','#6fa8dc','#5fc9a8','#e58fa6','#b89cf0'];
+let S=defState();
+
+const pctF=v=>isFinite(v)?v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:2})+' %':'';
+const paiOk=()=>isFinite(S.pai)&&S.pai>=0&&S.pai<=100;
+function updMae(){$('mae').value=paiOk()?pctF(100-S.pai):'';}
+function splitHTML(v){const p=paiOk()?S.pai/100:0.6;return `<div class="split"><div><small>Pai · ${pctF(p*100)}</small><b>${brl0(v*p)}</b></div><div><small>Mãe · ${pctF(100-p*100)}</small><b>${brl0(v*(1-p))}</b></div></div>`;}
+function renderForm(){
+  $('n').value=S.n;$('step').value=brl(S.step);$('pai').value=pctF(S.pai);updMae();
+  while(S.kids.length<S.n)S.kids.push({name:'',age:5,ano:-1,fee:1000});
+  $('kids').innerHTML=S.kids.slice(0,S.n).map((k,i)=>`<div class="kid">
+    <div><label for="nm${i}">Nome (opcional)</label><input id="nm${i}" data-i="${i}" data-f="name" placeholder="Filho ${i+1}" value="${esc(k.name)}"></div>
+    <div><label for="ag${i}">Idade da criança (anos)</label><input id="ag${i}" type="number" min="0" max="30" inputmode="numeric" data-i="${i}" data-f="age" value="${isFinite(k.age)?k.age:''}"><div class="msg" id="ma${i}"></div></div>
+    <div><label for="an${i}">Ano escolar atual</label><select id="an${i}" data-i="${i}" data-f="ano"><option value="-1" ${k.ano<0?'selected':''}>Não sei — estimar pela idade</option>${ETAPAS.map((e,j)=>`<optgroup label="${e.k}">`+Array.from({length:e.y},(_,n)=>`<option value="${START[j]+n}" ${k.ano===START[j]+n?'selected':''}>${n+1}º ano</option>`).join('')+'</optgroup>').join('')}</select><div class="hint" id="hi${i}"></div></div>
+    <div><label for="fe${i}">Mensalidade atual (R$)</label><input id="fe${i}" data-i="${i}" data-f="fee" inputmode="decimal" value="${esc(brl(k.fee))}"><div class="msg" id="mf${i}"></div></div></div>`).join('');
+}
+function hints(){S.kids.slice(0,S.n).forEach((k,i)=>{const h=$('hi'+i);if(!h)return;if(k.ano>=0){h.textContent='Informado pelos pais.';return;}if(!isFinite(k.age)){h.textContent='';return;}const x=idxFromAge(k.age);h.textContent=x<0?'Ainda não iniciou a escola (começa aos 2 anos).':x>=TOTAL_ANOS?'Idade acima da graduação: sem custo restante.':'Estimado pela idade: '+anoLabel(x)+'.';});}
+function chart(R){
+  const N=R.H;if(!N)return '';
+  const W=760,H=300,l=62,r=16,t=12,b=34,pw=W-l-r,ph=H-t-b,bw=pw/N,y0=new Date().getFullYear();
+  const cum=R.kids.map(k=>{let c=0;return Array.from({length:k.byYear.length},(_,y)=>(c+=k.byYear[y]));});
+  const max=Math.max(...cum.map(c=>c[c.length-1]||0),1);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Custo acumulado por ano">`;
+  for(let i=0;i<=4;i++){const y=t+ph-ph*i/4;s+=`<line x1="${l}" x2="${W-r}" y1="${y}" y2="${y}" stroke="#2b4a7a" opacity=".6"/><text x="${l-6}" y="${y+4}" text-anchor="end">${short(max*i/4)}</text>`;}
+  const X=y=>l+y*bw+bw/2,Y=v=>t+ph-ph*v/max;
+  for(let y=0;y<N;y++)if(y%Math.ceil(N/10)===0||y===N-1)s+=`<text x="${X(y)}" y="${H-14}" text-anchor="middle">${y0+y}</text>`;
+  cum.forEach((c,ki)=>{
+    if(!c.length)return;
+    s+=`<polyline fill="none" stroke="${COLORS[ki]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${c.map((v,y)=>X(y)+','+Y(v)).join(' ')}"/>`;
+    c.forEach((v,y)=>{s+=`<circle cx="${X(y)}" cy="${Y(v)}" r="3.5" fill="${COLORS[ki]}"><title>${esc(R.kids[ki].name)} — ${y0+y}: ${brl0(v)} acumulado</title></circle>`;});
+  });
+  return s+'</svg>';
+}
+function render(){
+  let bad=false;
+  const setM=(id,m)=>{$(id).textContent=m||'';if(m)bad=true;};
+  setM('m_n',S.n>=1&&S.n<=5?'':'Use de 1 a 5.');
+  setM('m_step',isFinite(S.step)&&S.step>=0?'':'Informe um valor igual ou maior que zero.');
+  setM('m_pai',paiOk()?'':'Informe um valor entre 0% e 100%.');
+  S.kids.slice(0,S.n).forEach((k,i)=>{if(!$('mf'+i))return;setM('mf'+i,isFinite(k.fee)&&k.fee>=0?'':'Informe a mensalidade.');setM('ma'+i,isFinite(k.age)&&k.age>=0&&k.age<=30?'':'Idade de 0 a 30.');});
+  if(bad){$('results').innerHTML='';return;}
+  hints();const R=calc(S);
+  let h=`<div class="card hero"><div class="l">Custo educacional total — ${R.kids.length} ${R.kids.length>1?'filhos':'filho'}</div><div class="v">${brl(R.total)}</div>${splitHTML(R.total)}</div>`;
+  R.kids.forEach((k,i)=>{
+    if(k.done){h+=`<div class="card"><h2>${esc(k.name)}</h2><p class="note">Já passou do período de graduação considerado: sem custo restante.</p></div>`;return;}
+    h+=`<div class="card"><h2><span style="color:${COLORS[i]}">●</span> ${esc(k.name)}</h2><p class="note" style="margin:0">Ano escolar atual: ${anoLabel(Math.max(0,k.idx))}${k.auto?' (estimado pela idade)':''}</p><table><thead><tr><th>Etapa</th><th>Anos restantes</th><th>Mensalidade</th><th>Total</th><th>%</th></tr></thead><tbody>`+
+    k.stages.map(s=>`<tr><td>${s.k}</td><td>${s.yrs}</td><td>${brl(s.fee)}</td><td>${brl(s.tot)}</td><td>${(s.tot/k.total*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</td></tr>`).join('')+
+    `</tbody><tfoot><tr><td colspan="3">Total</td><td>${brl(k.total)}</td><td></td></tr></tfoot></table>${splitHTML(k.total)}</div>`;
+  });
+  h+=`<div class="card"><h2>Custo acumulado por ano</h2><div class="legend">${R.kids.map((k,i)=>`<span><i style="background:${COLORS[i]}"></i>${esc(k.name)}</span>`).join('')}</div>${chart(R)}</div>
+  <p class="note">Cálculo: mensalidade × 12 × anos restantes de cada etapa, a partir do ano escolar atual. Quando o ano escolar não é informado, ele é estimado pela idade (infantil 2–5 anos, fundamental 6–14, médio 15–17, graduação 18–22). A cada etapa seguinte a mensalidade sobe o valor informado.</p>`;
+  $('results').innerHTML=h;
+}
+function save(){try{window.claude?.hot?.snapshot(()=>S);}catch(e){}}
+let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(render,120);};
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='n'){const v=parseInt(el.value,10);S.n=isFinite(v)?v:NaN;if(v>=1&&v<=5){renderForm();$('n').focus();}}
+  else if(el.id==='step')S.step=parseNum(el.value);
+  else if(el.id==='pai'){S.pai=parseNum(el.value);updMae();}
+  else if(el.dataset.f==='name')S.kids[el.dataset.i].name=el.value;
+  else if(el.dataset.f==='fee')S.kids[el.dataset.i].fee=parseNum(el.value);
+  else if(el.dataset.f==='age')S.kids[el.dataset.i].age=el.value===''?NaN:parseInt(el.value,10);
+  else return;
+  later();save();
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.f==='ano')S.kids[el.dataset.i].ano=parseInt(el.value,10);
+  if(el.id==='pai')el.value=pctF(S.pai);
+  if(el.id==='step')el.value=isFinite(S.step)?brl(S.step):'';
+  if(el.dataset.f==='fee')el.value=isFinite(S.kids[el.dataset.i].fee)?brl(S.kids[el.dataset.i].fee):'';
+  render();save();
+});
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500);}
+$('recalc').onclick=()=>{render();toast('Valores recalculados.');};
+$('pdf').onclick=()=>{render();try{window.print();}catch(e){}toast('Para salvar em PDF, use Ctrl+P e escolha "Salvar como PDF".');};
+function start(d){if(d&&d.kids&&d.kids.length){S=d;if(S.pai===undefined)S.pai=60;}renderForm();render();}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
