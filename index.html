@@ -47,6 +47,8 @@ tfoot td{font-weight:700;color:var(--gold2);border-bottom:0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 10px;font-size:.85rem}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
 svg text{fill:var(--mut);font-size:11px;font-family:var(--sans)}
+.tl{stroke:#fff}.tp{fill:#fff}
+@media print{.tl{stroke:#111}.tp{fill:#111}.legend i[style*="#fff"]{background:#111!important}}
 .note{font-size:.8rem;color:var(--mut);margin-top:10px}
 footer{margin-top:24px;text-align:center;color:var(--mut);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--gold);color:#1a1405;padding:10px 16px;border-radius:10px;display:none;max-width:90%}
@@ -131,7 +133,8 @@ function chart(R){
   const N=R.H;if(!N)return '';
   const W=760,H=300,l=62,r=16,t=12,b=34,pw=W-l-r,ph=H-t-b,bw=pw/N,y0=new Date().getFullYear();
   const cum=R.kids.map(k=>{let c=0;return Array.from({length:k.byYear.length},(_,y)=>(c+=k.byYear[y]));});
-  const max=Math.max(...cum.map(c=>c[c.length-1]||0),1);
+  const tot=Array.from({length:N},(_,y)=>cum.reduce((a,c)=>a+(c.length?c[Math.min(y,c.length-1)]:0),0));
+  const max=Math.max(tot[N-1],1);
   let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Custo acumulado por ano">`;
   for(let i=0;i<=4;i++){const y=t+ph-ph*i/4;s+=`<line x1="${l}" x2="${W-r}" y1="${y}" y2="${y}" stroke="#2b4a7a" opacity=".6"/><text x="${l-6}" y="${y+4}" text-anchor="end">${short(max*i/4)}</text>`;}
   const X=y=>l+y*bw+bw/2,Y=v=>t+ph-ph*v/max;
@@ -141,6 +144,10 @@ function chart(R){
     s+=`<polyline fill="none" stroke="${COLORS[ki]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${c.map((v,y)=>X(y)+','+Y(v)).join(' ')}"/>`;
     c.forEach((v,y)=>{s+=`<circle cx="${X(y)}" cy="${Y(v)}" r="3.5" fill="${COLORS[ki]}"><title>${esc(R.kids[ki].name)} — ${y0+y}: ${brl0(v)} acumulado</title></circle>`;});
   });
+  if(cum.length>1){
+    s+=`<polyline class="tl" fill="none" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" points="${tot.map((v,y)=>X(y)+','+Y(v)).join(' ')}"/>`;
+    tot.forEach((v,y)=>{s+=`<circle class="tp" cx="${X(y)}" cy="${Y(v)}" r="3.5"><title>Total — ${y0+y}: ${brl0(v)} acumulado</title></circle>`;});
+  }
   return s+'</svg>';
 }
 function render(){
@@ -159,7 +166,7 @@ function render(){
     k.stages.map(s=>`<tr><td>${s.k}</td><td>${s.yrs}</td><td>${brl(s.fee)}</td><td>${brl(s.tot)}</td><td>${(s.tot/k.total*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</td></tr>`).join('')+
     `</tbody><tfoot><tr><td colspan="3">Total</td><td>${brl(k.total)}</td><td></td></tr></tfoot></table>${splitHTML(k.total)}</div>`;
   });
-  h+=`<div class="card"><h2>Custo acumulado por ano</h2><div class="legend">${R.kids.map((k,i)=>`<span><i style="background:${COLORS[i]}"></i>${esc(k.name)}</span>`).join('')}</div>${chart(R)}</div>
+  h+=`<div class="card"><h2>Custo acumulado por ano</h2><div class="legend">${R.kids.map((k,i)=>`<span><i style="background:${COLORS[i]}"></i>${esc(k.name)}</span>`).join('')}${R.kids.length>1?'<span><i style="background:#fff;border:1px solid #888"></i>Total (todos os filhos)</span>':''}</div>${chart(R)}</div>
   <p class="note">Cálculo: mensalidade × 12 × anos restantes de cada etapa, a partir do ano escolar atual. Quando o ano escolar não é informado, ele é estimado pela idade (infantil 2–5 anos, fundamental 6–14, médio 15–17, graduação 18–22). A cada etapa seguinte a mensalidade sobe o valor informado.</p>`;
   $('results').innerHTML=h;
 }
