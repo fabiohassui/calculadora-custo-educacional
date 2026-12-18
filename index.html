@@ -85,7 +85,7 @@ const START=[0,4,13,16];
 function anoLabel(i){const e=START.findIndex((s,j)=>i>=s&&i<s+ETAPAS[j].y);return (i-START[e]+1)+'º ano · '+ETAPAS[e].k;}
 // Premissa de idade: infantil 2-5, fundamental 6-14, médio 15-17, graduação 18-22
 function idxFromAge(age){return age-2;}
-function defState(){return {n:2,step:500,pai:60,kids:[{name:'',age:4,ano:-1,fee:1000},{name:'',age:9,ano:8,fee:2000}]};}
+function defState(){return {n:1,step:0,pai:0,kids:[{name:'',age:0,ano:-1,fee:0}]};}
 function calc(S){
   const out={kids:[],total:0,H:0};
   S.kids.slice(0,S.n).forEach((k,i)=>{
@@ -121,7 +121,7 @@ function updMae(){$('mae').value=paiOk()?pctF(100-S.pai):'';}
 function splitHTML(v){const p=paiOk()?S.pai/100:0.6;return `<div class="split"><div><small>Pai · ${pctF(p*100)}</small><b>${brl0(v*p)}</b></div><div><small>Mãe · ${pctF(100-p*100)}</small><b>${brl0(v*(1-p))}</b></div></div>`;}
 function renderForm(){
   $('n').value=S.n;$('step').value=brl(S.step);$('pai').value=pctF(S.pai);updMae();
-  while(S.kids.length<S.n)S.kids.push({name:'',age:5,ano:-1,fee:1000});
+  while(S.kids.length<S.n)S.kids.push({name:'',age:0,ano:-1,fee:0});
   $('kids').innerHTML=S.kids.slice(0,S.n).map((k,i)=>`<div class="kid">
     <div><label for="nm${i}">Nome (opcional)</label><input id="nm${i}" data-i="${i}" data-f="name" placeholder="Filho ${i+1}" value="${esc(k.name)}"></div>
     <div><label for="ag${i}">Idade da criança (anos)</label><input id="ag${i}" type="number" min="0" max="30" inputmode="numeric" data-i="${i}" data-f="age" value="${isFinite(k.age)?k.age:''}"><div class="msg" id="ma${i}"></div></div>
